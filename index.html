@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portfólio de Engenharia de Dados — pipelines, data lakes, ETL e analytics."
+    />
+    <title>Portfólio | Engenharia de Dados</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./src/style.css" />
+    <script>
+      (function () {
+        var theme =
+          localStorage.getItem("portfolio-theme") ||
+          localStorage.getItem("portfolio-opcao4-theme");
+        if (theme === "light") {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="grid-bg" aria-hidden="true"></div>
+    <div class="noise" aria-hidden="true"></div>
+
+    <header class="header">
+      <a href="#" class="logo">
+        <span class="logo-bracket">[</span>DE<span class="logo-bracket">]</span>
+      </a>
+      <div class="header-actions">
+        <nav class="nav" aria-label="Navegação principal">
+          <a href="#projetos" class="nav-link">Projetos</a>
+          <a href="#sobre" class="nav-link">Sobre</a>
+          <a href="#stack" class="nav-link">Stack</a>
+          <a href="#contato" class="nav-link nav-link--cta">Contato</a>
+        </nav>
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Ativar modo claro"
+        >
+          <span class="theme-toggle-label">Light</span>
+        </button>
+        <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section id="hero" class="hero">
+        <div class="hero-content">
+          <div class="hero-badge">ENGENHARIA DE DADOS</div>
+          <h1 class="hero-title">
+            <span class="hero-line">pipelines</span>
+            <span class="hero-line hero-line--accent">escaláveis</span>
+            <span class="hero-line">dados confiáveis</span>
+          </h1>
+          <p class="hero-desc">
+            <span class="desc-comment">//</span> ETL · streaming · lakehouse · observabilidade<br />
+            Projetos reais com foco em qualidade, observabilidade e performance.
+          </p>
+          <div class="hero-actions">
+            <a href="#projetos" class="btn btn--primary">Ver projetos</a>
+            <a href="#contato" class="btn btn--secondary">Falar comigo</a>
+          </div>
+        </div>
+        <div class="hero-terminal" aria-hidden="true">
+          <div class="terminal-window">
+            <div class="terminal-bar">
+              <span class="dot dot--red"></span>
+              <span class="dot dot--yellow"></span>
+              <span class="dot dot--green"></span>
+              <span class="terminal-bar-title">airflow-dag.log</span>
+            </div>
+            <pre class="terminal-body"><code><span class="t-dim">[2026-06-21 08:00:01]</span> <span class="t-ok">INFO</span>  extract_task → started
+<span class="t-dim">[2026-06-21 08:12:44]</span> <span class="t-ok">INFO</span>  records_ingested: <span class="t-num">2,412,890</span>
+<span class="t-dim">[2026-06-21 08:18:02]</span> <span class="t-ok">INFO</span>  transform_task → dbt run OK
+<span class="t-dim">[2026-06-21 08:22:15]</span> <span class="t-warn">WARN</span>  null_rate &lt; 0.01% ✓
+<span class="t-dim">[2026-06-21 08:25:00]</span> <span class="t-ok">INFO</span>  load → snowflake.marts
+<span class="t-cursor">█</span></code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="stack" class="stack-marquee" aria-label="Stack de tecnologias">
+        <div class="section-header stack-marquee__header">
+          <h2 class="section-title">
+            <span class="section-number">01</span>
+            Stack
+          </h2>
+        </div>
+        <div class="stack-marquee__viewport">
+          <div class="stack-grid" id="stack-grid"></div>
+        </div>
+      </section>
+
+      <section id="projetos" class="section projects">
+        <div class="section-header">
+          <h2 class="section-title">
+            <span class="section-number">02</span>
+            Projetos
+          </h2>
+          <p class="section-subtitle">
+            <span class="desc-comment">//</span> Pipelines, arquiteturas e soluções de dados que construí ou liderei.
+          </p>
+        </div>
+        <div class="filters" role="tablist" aria-label="Filtrar projetos"></div>
+        <div class="projects-grid" id="projects-grid"></div>
+      </section>
+
+      <section id="sobre" class="section about">
+        <div class="section-header">
+          <h2 class="section-title">
+            <span class="section-number">03</span>
+            Sobre
+          </h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-card">
+            <h3><span class="desc-comment">//</span> Quem sou</h3>
+            <p>
+              Engenheira de dados com foco em construir infraestrutura confiável
+              para analytics e machine learning. Trabalho com ingestão em escala,
+              modelagem dimensional, orquestração e governança de dados.
+            </p>
+          </div>
+          <div class="about-card about-card--accent">
+            <h3><span class="desc-comment">//</span> O que faço</h3>
+            <ul class="about-list">
+              <li>Design e arquitetura de pipelines de dados</li>
+              <li>Ingestão de dados em escala (batch e streaming)</li>
+              <li>Orquestração e automação de workflows</li>
+              <li>Transformação, modelagem e governança de dados</li>
+              <li>Cloud: Databricks, AWS, GCP, Azure</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="contato" class="section contact">
+        <div class="contact-card">
+          <h2 class="contact-title">Vamos construir algo?</h2>
+          <p class="contact-desc">
+            Aberta a colaborações, freelas e oportunidades em engenharia de dados.
+          </p>
+          <div class="contact-links" id="contact-links"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        <span class="footer-prompt">&gt;</span> Feito com dados e café - <span id="year"></span>
+      </p>
+    </footer>
+
+    <div class="modal" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="modal-backdrop" data-close-modal></div>
+      <div class="modal-content">
+        <button class="modal-close" aria-label="Fechar" data-close-modal>&times;</button>
+        <div id="modal-body"></div>
+      </div>
+    </div>
+
+    <script src="./src/data.js"></script>
+    <script src="./src/main.js"></script>
+    <script src="./src/theme.js"></script>
+  </body>
+</html>
