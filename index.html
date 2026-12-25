@@ -1,180 +1,740 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jessi (@jessisaway) - Analytics Engineer &amp; Data Analyst</title>
     <meta
       name="description"
-      content="Portfólio de Engenharia de Dados — pipelines, data lakes, ETL e analytics."
+      content="Portfólio de Jessi (@jessisaway), Analytics Engineer e Data Analyst. Estética de caderno pontilhado e scrapbook editorial com projetos reais do GitHub."
     />
-    <title>Portfólio | Engenharia de Dados</title>
+
+    <!-- Previne flash de tema antes do CSS carregar -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("jessi-portfolio-theme");
+          var prefersDark =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches;
+          if (saved === "dark" || (!saved && prefersDark)) {
+            document.documentElement.setAttribute("data-theme", "dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Tipografia Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./src/style.css" />
-    <script>
-      (function () {
-        var theme =
-          localStorage.getItem("portfolio-theme") ||
-          localStorage.getItem("portfolio-opcao4-theme");
-        if (theme === "light") {
-          document.documentElement.setAttribute("data-theme", "light");
-        }
-      })();
-    </script>
+
+    <link rel="stylesheet" href="./css/styles.css" />
   </head>
   <body>
-    <div class="grid-bg" aria-hidden="true"></div>
-    <div class="noise" aria-hidden="true"></div>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
 
-    <header class="header">
-      <a href="#" class="logo">
-        <span class="logo-bracket">[</span>DE<span class="logo-bracket">]</span>
-      </a>
-      <div class="header-actions">
-        <nav class="nav" aria-label="Navegação principal">
-          <a href="#projetos" class="nav-link">Projetos</a>
-          <a href="#sobre" class="nav-link">Sobre</a>
-          <a href="#stack" class="nav-link">Stack</a>
-          <a href="#contato" class="nav-link nav-link--cta">Contato</a>
-        </nav>
-        <button
-          type="button"
-          class="theme-toggle"
-          id="theme-toggle"
-          aria-label="Ativar modo claro"
-        >
-          <span class="theme-toggle-label">Light</span>
-        </button>
-        <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
+    <!-- Faixa fina decorativa xadrez azul -->
+    <div class="gingham-ribbon" aria-hidden="true"></div>
+
+    <!-- Navegação Sticky (começa em Sobre Mim) -->
+    <nav class="site-nav" aria-label="Navegação principal">
+      <div class="container nav-inner">
+        <a class="brand-mark" href="#sobre">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>jessisaway.notebook</span>
+        </a>
+
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#projetos">Projetos</a></li>
+          <li><a href="#stack">Stack</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <a
+            class="icon-link"
+            href="https://github.com/jessisaway"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub de Jessi"
+            title="GitHub"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.55C20.21 21.39 23.5 17.08 23.5 12 23.5 5.65 18.35.5 12 .5Z"
+              />
+            </svg>
+          </a>
+          <a
+            class="icon-link"
+            href="https://www.linkedin.com/in/jessicacristina08"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn de Jessi"
+            title="LinkedIn"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"
+              />
+            </svg>
+          </a>
+
+          <button
+            id="theme-toggle"
+            class="theme-toggle"
+            type="button"
+            aria-pressed="false"
+            aria-label="Alternar entre Papel Creme e Blackout Journal"
+          >
+            <span id="theme-icon" aria-hidden="true"></span>
+            <span class="theme-toggle-text" id="theme-label">Blackout</span>
+          </button>
+
+          <button
+            id="menu-toggle"
+            class="menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="nav-links"
+            aria-label="Abrir menu"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </div>
       </div>
-    </header>
+    </nav>
 
-    <main>
-      <section id="hero" class="hero">
-        <div class="hero-content">
-          <div class="hero-badge">ENGENHARIA DE DADOS</div>
-          <h1 class="hero-title">
-            <span class="hero-line">pipelines</span>
-            <span class="hero-line hero-line--accent">escaláveis</span>
-            <span class="hero-line">dados confiáveis</span>
-          </h1>
-          <p class="hero-desc">
-            <span class="desc-comment">//</span> ETL · streaming · lakehouse · observabilidade<br />
-            Projetos reais com foco em qualidade, observabilidade e performance.
-          </p>
-          <div class="hero-actions">
-            <a href="#projetos" class="btn btn--primary">Ver projetos</a>
-            <a href="#contato" class="btn btn--secondary">Falar comigo</a>
-          </div>
-        </div>
-        <div class="hero-terminal" aria-hidden="true">
-          <div class="terminal-window">
-            <div class="terminal-bar">
-              <span class="dot dot--red"></span>
-              <span class="dot dot--yellow"></span>
-              <span class="dot dot--green"></span>
-              <span class="terminal-bar-title">airflow-dag.log</span>
+    <main id="conteudo">
+      <!-- ABERTURA: SOBRE MIM (Visual Scrapbook Spread + Bullet Journal) -->
+      <header id="sobre" class="section section-opening">
+        <div class="container">
+          <div class="opening-top-bar">
+            <div class="opening-badges">
+              <div
+                class="stamp-word"
+                data-stamp-word="SOBRE"
+                aria-hidden="true"
+              ></div>
+              <span class="dymo-label"
+                >Analytics Engineer &amp; Data Analyst</span
+              >
+              <span class="status-pill">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>Disponível para oportunidades</span>
+              </span>
             </div>
-            <pre class="terminal-body"><code><span class="t-dim">[2026-06-21 08:00:01]</span> <span class="t-ok">INFO</span>  extract_task → started
-<span class="t-dim">[2026-06-21 08:12:44]</span> <span class="t-ok">INFO</span>  records_ingested: <span class="t-num">2,412,890</span>
-<span class="t-dim">[2026-06-21 08:18:02]</span> <span class="t-ok">INFO</span>  transform_task → dbt run OK
-<span class="t-dim">[2026-06-21 08:22:15]</span> <span class="t-warn">WARN</span>  null_rate &lt; 0.01% ✓
-<span class="t-dim">[2026-06-21 08:25:00]</span> <span class="t-ok">INFO</span>  load → snowflake.marts
-<span class="t-cursor">█</span></code></pre>
+          </div>
+
+          <!-- Spread 2 colunas: Texto direto (esq) + Colagem Multi-Polaroid (dir) -->
+          <div class="opening-grid">
+            <div class="opening-copy">
+              <h1 class="opening-title">
+                Oi, eu sou a Jessi - trabalho com
+                <span class="cutout-word" aria-label="dados">
+                  <span class="cutout-letter" aria-hidden="true">D</span>
+                  <span class="cutout-letter" aria-hidden="true">A</span>
+                  <span class="cutout-letter" aria-hidden="true">D</span>
+                  <span class="cutout-letter" aria-hidden="true">O</span>
+                  <span class="cutout-letter" aria-hidden="true">S</span>
+                  <svg
+                    class="pixel-cursor"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4 2l13.5 11.2-5.9.8 3.6 6.7-2.6 1.3-3.6-6.7L4 19.6V2z"
+                      fill="#FFFFFF"
+                      stroke="#232528"
+                      stroke-width="1.8"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+                de ponta a ponta.
+              </h1>
+
+              <p class="about-lead">
+                Transformo bases bagunçadas em
+                <span class="highlight-mark">modelos confiáveis</span>,
+                pipelines escaláveis e dashboards que respondem perguntas reais
+                de negócio.
+              </p>
+
+              <p class="about-text">
+                Atuei como
+                <strong>Analytics Engineer na Indicium AI</strong> (cliente do
+                setor financeiro), otimizando rotinas críticas de ETL/ELT com
+                <strong>redução de até 95% no tempo de processamento</strong> em
+                SQL e Spark, migrando notebooks legados para
+                <strong>dbt no Databricks</strong> e estruturando
+                governança/data lineage. No projeto ponta a ponta, entreguei
+                Lakehouse Medallion (24 tabelas), Power BI (112 DAX), ML
+                Forecast e RAG com guardrails. Antes disso, atuei
+                <strong>na CBMM</strong> com Power BI, KPIs, SLAs, modelagem
+                dimensional e redução de custos de TI.
+              </p>
+
+              <div class="opening-ctas">
+                <a class="btn btn-primary" href="#projetos">
+                  <span>Explorar Projetos ↓</span>
+                </a>
+                <a
+                  class="btn btn-secondary"
+                  href="https://github.com/jessisaway"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub ↗
+                </a>
+                <a
+                  class="btn btn-secondary"
+                  href="https://www.linkedin.com/in/jessicacristina08"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  LinkedIn ↗
+                </a>
+              </div>
+
+              <div class="opening-facts">
+                <span>📍 Araxá, MG (Remoto / Híbrido / Presencial)</span>
+                <span>🎓 Eng. de Software · UniCesumar (2023–2027)</span>
+                <span>⚡ SQL · dbt · Databricks · Python</span>
+              </div>
+            </div>
+
+            <!-- Palco de Colagem Multi-Polaroid -->
+            <div
+              id="collage-stage"
+              class="collage-stage"
+              aria-label="Colagem fotográfica estética de caderno, dados e tecnologia"
+            >
+              <div
+                class="gingham-patch collage-gingham"
+                aria-hidden="true"
+              ></div>
+              <div class="torn-strip collage-torn" aria-hidden="true"></div>
+
+              <!-- Selo postal discreto -->
+              <svg
+                class="postal-stamp collage-postal"
+                viewBox="0 0 80 92"
+                aria-hidden="true"
+              >
+                <rect
+                  x="4"
+                  y="4"
+                  width="72"
+                  height="84"
+                  rx="2"
+                  fill="var(--bg-card)"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-dasharray="3 3"
+                />
+                <rect
+                  x="9"
+                  y="9"
+                  width="62"
+                  height="74"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1"
+                />
+                <text
+                  x="40"
+                  y="25"
+                  text-anchor="middle"
+                  font-family="JetBrains Mono, monospace"
+                  font-size="7.2"
+                  font-weight="700"
+                  fill="currentColor"
+                  letter-spacing="1.2"
+                >
+                  BRASIL
+                </text>
+                <line
+                  x1="16"
+                  y1="31"
+                  x2="64"
+                  y2="31"
+                  stroke="currentColor"
+                  stroke-width="0.9"
+                />
+                <circle
+                  cx="40"
+                  cy="51"
+                  r="14"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.2"
+                  stroke-dasharray="2 2"
+                />
+                <text
+                  x="40"
+                  y="54"
+                  text-anchor="middle"
+                  font-family="JetBrains Mono, monospace"
+                  font-size="8.8"
+                  font-weight="700"
+                  fill="currentColor"
+                >
+                  SQL
+                </text>
+                <text
+                  x="40"
+                  y="76"
+                  text-anchor="middle"
+                  font-family="JetBrains Mono, monospace"
+                  font-size="6.8"
+                  font-weight="600"
+                  fill="currentColor"
+                  letter-spacing="1"
+                >
+                  DATA · 26
+                </text>
+              </svg>
+
+              <!-- Polaroids da colagem (populado via js/app.js) -->
+              <div id="collage-polaroids"></div>
+
+              <!-- Stickers die-cut discretos nas bordas externas da colagem -->
+              <span
+                class="collage-sticker collage-sticker--tl"
+                aria-hidden="true"
+              >
+                <svg viewBox="0 0 32 32" fill="none">
+                  <path
+                    d="M15.8 4c-5.4 0-5.1 2.3-5.1 2.3v2.4h5.2v.8H8.6S4 9 4 15.2s4 6 4 6h2.4v-2.8s-.1-4 3.9-4h5.1s3.8.1 3.8-3.7V7.4S23.8 4 15.8 4Zm-2.9 2a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2Z"
+                    fill="#3776AB"
+                  />
+                  <path
+                    d="M16.2 28c5.4 0 5.1-2.3 5.1-2.3v-2.4h-5.2v-.8h7.3s4.6.5 4.6-5.7-4-6-4-6h-2.4v2.8s.1 4-3.9 4h-5.1s-3.8-.1-3.8 3.7v3.3S8.2 28 16.2 28Zm2.9-2a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2Z"
+                    fill="#E8C15A"
+                  />
+                </svg>
+                <span>Python</span>
+              </span>
+
+              <span
+                class="collage-sticker collage-sticker--br"
+                aria-hidden="true"
+              >
+                <svg viewBox="0 0 32 32" fill="none">
+                  <ellipse cx="16" cy="8.5" rx="9.5" ry="3.8" fill="#8E3B3E" />
+                  <path
+                    d="M6.5 8.5v7.5c0 2.1 4.25 3.8 9.5 3.8s9.5-1.7 9.5-3.8V8.5c0 2.1-4.25 3.8-9.5 3.8s-9.5-1.7-9.5-3.8Z"
+                    fill="#B96265"
+                  />
+                  <path
+                    d="M6.5 16v7.5c0 2.1 4.25 3.8 9.5 3.8s9.5-1.7 9.5-3.8V16c0 2.1-4.25 3.8-9.5 3.8S6.5 18.1 6.5 16Z"
+                    fill="#8E3B3E"
+                  />
+                </svg>
+                <span>dbt + SQL</span>
+              </span>
+
+              <svg
+                class="collage-sparkle"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12 2l2.1 7.2L21.5 12l-7.4 2.8L12 22l-2.1-7.2L2.5 12l7.4-2.8L12 2z"
+                />
+              </svg>
+
+              <div class="margin-note collage-arrow-note" aria-hidden="true">
+                <svg
+                  viewBox="0 0 42 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                >
+                  <path d="M2 18 C 12 20, 26 16, 36 4" />
+                  <path d="M29 5 L36.5 3.5 L35.5 11" />
+                </svg>
+                <span>código, dados &amp; companhia</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 cards de métricas direto abaixo da abertura -->
+          <div
+            id="highlights-bar"
+            class="highlights-bar reveal"
+            aria-label="Destaques rápidos"
+          ></div>
+
+          <!-- Bloco inferior do Sobre: Trajetória + Formação | Roadmap + Certificações -->
+          <div class="about-lower-grid reveal">
+            <div class="about-left-stack">
+              <div>
+                <div class="subblock-header">
+                  <h2 class="subblock-title">Trajetória</h2>
+                  <span class="dymo-label">Tickets</span>
+                </div>
+                <div id="timeline-list" class="ticket-list"></div>
+              </div>
+
+              <div>
+                <div class="subblock-header">
+                  <h2 class="subblock-title">Formação</h2>
+                  <span class="dymo-label">Educação</span>
+                </div>
+                <div id="education-list" class="ticket-list"></div>
+              </div>
+            </div>
+
+            <div class="about-right-stack">
+              <div>
+                <div class="subblock-header">
+                  <h2 class="subblock-title">Estudando agora</h2>
+                  <span class="dymo-label">Roadmap</span>
+                </div>
+                <div class="bujo-card-wrap">
+                  <div
+                    class="washi-tape washi-tape--mustard"
+                    aria-hidden="true"
+                  ></div>
+                  <div class="bujo-card bujo-card--torn">
+                    <div class="bujo-legend" aria-hidden="true">
+                      <span>✓ concluído</span>
+                      <span>▸ em andamento</span>
+                      <span>○ próximo</span>
+                    </div>
+                    <ul id="bujo-checklist" class="bujo-checklist"></ul>
+                    <p class="bujo-footnote">sempre evoluindo →</p>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div class="subblock-header">
+                  <h2 class="subblock-title">Certificações</h2>
+                  <span class="dymo-label">Credenciais</span>
+                </div>
+                <div class="certs-card">
+                  <ul id="certs-list" class="certs-list"></ul>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-      </section>
+      </header>
 
-      <section id="stack" class="stack-marquee" aria-label="Stack de tecnologias">
-        <div class="section-header stack-marquee__header">
-          <h2 class="section-title">
-            <span class="section-number">01</span>
-            Stack
-          </h2>
-        </div>
-        <div class="stack-marquee__viewport">
-          <div class="stack-grid" id="stack-grid"></div>
-        </div>
-      </section>
-
-      <section id="projetos" class="section projects">
-        <div class="section-header">
-          <h2 class="section-title">
-            <span class="section-number">02</span>
-            Projetos
-          </h2>
-          <p class="section-subtitle">
-            <span class="desc-comment">//</span> Pipelines, arquiteturas e soluções de dados que construí ou liderei.
-          </p>
-        </div>
-        <div class="filters" role="tablist" aria-label="Filtrar projetos"></div>
-        <div class="projects-grid" id="projects-grid"></div>
-      </section>
-
-      <section id="sobre" class="section about">
-        <div class="section-header">
-          <h2 class="section-title">
-            <span class="section-number">03</span>
-            Sobre
-          </h2>
-        </div>
-        <div class="about-grid">
-          <div class="about-card">
-            <h3><span class="desc-comment">//</span> Quem sou</h3>
-            <p>
-              Engenheira de dados com foco em construir infraestrutura confiável
-              para analytics e machine learning. Trabalho com ingestão em escala,
-              modelagem dimensional, orquestração e governança de dados.
-            </p>
+      <!-- Seção 02: Projetos do GitHub -->
+      <section id="projetos" class="section">
+        <div class="container">
+          <div class="section-header">
+            <div class="stamp-heading-wrap">
+              <div class="stamp-row">
+                <div
+                  class="stamp-word"
+                  data-stamp-word="PROJETOS"
+                  aria-hidden="true"
+                ></div>
+                <span class="stamp-meta">GitHub · @jessisaway</span>
+              </div>
+              <h2 class="section-title">Projetos em Destaque</h2>
+            </div>
+            <span class="section-note"
+              >repositórios públicos documentados ↙</span
+            >
           </div>
-          <div class="about-card about-card--accent">
-            <h3><span class="desc-comment">//</span> O que faço</h3>
-            <ul class="about-list">
-              <li>Design e arquitetura de pipelines de dados</li>
-              <li>Ingestão de dados em escala (batch e streaming)</li>
-              <li>Orquestração e automação de workflows</li>
-              <li>Transformação, modelagem e governança de dados</li>
-              <li>Cloud: Databricks, AWS, GCP, Azure</li>
-            </ul>
-          </div>
+
+          <div
+            id="filter-bar"
+            class="filter-bar"
+            role="tablist"
+            aria-label="Filtrar projetos por categoria"
+          ></div>
+          <div id="flagship-container" class="reveal"></div>
+          <div id="projects-grid" class="projects-grid reveal"></div>
+          <div id="experience-callout" class="experience-callout reveal"></div>
         </div>
       </section>
 
-      <section id="contato" class="section contact">
-        <div class="contact-card">
-          <h2 class="contact-title">Vamos construir algo?</h2>
-          <p class="contact-desc">
-            Aberta a colaborações, freelas e oportunidades em engenharia de dados.
-          </p>
-          <div class="contact-links" id="contact-links"></div>
+      <!-- Seção 03: Stack & Ferramentas -->
+      <section id="stack" class="section">
+        <div class="container">
+          <div class="section-header">
+            <div class="stamp-heading-wrap">
+              <div class="stamp-row">
+                <div
+                  class="stamp-word"
+                  data-stamp-word="STACK"
+                  aria-hidden="true"
+                ></div>
+                <span class="stamp-meta">Índice Técnico</span>
+              </div>
+              <h2 class="section-title">Ferramentas &amp; Tecnologias</h2>
+            </div>
+            <span class="section-note">o que uso no dia a dia</span>
+          </div>
+
+          <div id="stack-grid" class="stack-grid reveal"></div>
+        </div>
+      </section>
+
+      <!-- Seção 04: Contato (Cartão Postal com Polaroid) -->
+      <section id="contato" class="section">
+        <div class="container">
+          <div class="section-header">
+            <div class="stamp-heading-wrap">
+              <div class="stamp-row">
+                <div
+                  class="stamp-word"
+                  data-stamp-word="CONTATO"
+                  aria-hidden="true"
+                ></div>
+                <span class="stamp-meta">Cartão Postal</span>
+              </div>
+              <h2 class="section-title">Vamos conversar?</h2>
+            </div>
+            <span class="section-note">aberta a boas conexões</span>
+          </div>
+
+          <div class="postcard reveal">
+            <figure class="polaroid postcard-polaroid">
+              <div class="washi-tape" aria-hidden="true"></div>
+              <div class="polaroid-media polaroid-media--4x3">
+                <img
+                  id="postcard-photo"
+                  src="./assets/personal/snoopy-correio.jpg"
+                  alt="Snoopy colocando uma carta na caixa de correio"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption class="polaroid-caption">manda um oi!</figcaption>
+            </figure>
+
+            <div>
+              <span class="dymo-label">Contato Direto</span>
+              <h3>
+                Procurando uma
+                <span class="highlight-mark highlight-mark--wine"
+                  >analista de dados</span
+                >
+                ou <span class="highlight-mark">analytics engineer</span>?
+              </h3>
+              <p>
+                Adoraria conversar sobre oportunidades em Dados, Engenharia de
+                Analytics, BI ou IA aplicada - e também sobre projetos open
+                source e colaborações técnicas.
+              </p>
+            </div>
+
+            <div class="postcard-divider">
+              <svg
+                class="postal-stamp postcard-stamp-corner"
+                viewBox="0 0 80 92"
+                aria-hidden="true"
+              >
+                <rect
+                  x="4"
+                  y="4"
+                  width="72"
+                  height="84"
+                  rx="2"
+                  fill="var(--bg-paper)"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-dasharray="3 3"
+                />
+                <rect
+                  x="9"
+                  y="9"
+                  width="62"
+                  height="74"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1"
+                />
+                <text
+                  x="40"
+                  y="26"
+                  text-anchor="middle"
+                  font-family="JetBrains Mono, monospace"
+                  font-size="7.2"
+                  font-weight="700"
+                  fill="currentColor"
+                  letter-spacing="1"
+                >
+                  CORREIO
+                </text>
+                <circle
+                  cx="40"
+                  cy="50"
+                  r="14"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.2"
+                />
+                <text
+                  x="40"
+                  y="53"
+                  text-anchor="middle"
+                  font-family="JetBrains Mono, monospace"
+                  font-size="8.5"
+                  font-weight="700"
+                  fill="currentColor"
+                >
+                  @
+                </text>
+                <text
+                  x="40"
+                  y="76"
+                  text-anchor="middle"
+                  font-family="JetBrains Mono, monospace"
+                  font-size="7"
+                  font-weight="600"
+                  fill="currentColor"
+                >
+                  BR · 2026
+                </text>
+              </svg>
+
+              <div class="email-box">
+                <span id="contact-email">jessica08cristina@gmail.com</span>
+                <button
+                  id="copy-email-btn"
+                  class="btn btn-secondary btn-sm"
+                  type="button"
+                >
+                  Copiar
+                </button>
+              </div>
+
+              <div class="postcard-links">
+                <a
+                  class="btn btn-primary"
+                  href="https://www.linkedin.com/in/jessicacristina08"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  LinkedIn ↗
+                </a>
+                <a
+                  class="btn btn-secondary"
+                  href="https://github.com/jessisaway"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub ↗
+                </a>
+                <a
+                  class="btn btn-secondary"
+                  href="mailto:jessica08cristina@gmail.com"
+                >
+                  Enviar e-mail
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
     </main>
 
-    <footer class="footer">
-      <p>
-        <span class="footer-prompt">&gt;</span> Feito com dados e café - <span id="year"></span>
-      </p>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© 2026 Jessi (@jessisaway)</span>
+        <div class="footer-links">
+          <a href="#sobre">Topo ↑</a>
+          <a
+            href="https://github.com/jessisaway"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub</a
+          >
+          <a
+            href="https://www.linkedin.com/in/jessicacristina08"
+            target="_blank"
+            rel="noopener noreferrer"
+            >LinkedIn</a
+          >
+        </div>
+      </div>
     </footer>
 
-    <div class="modal" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true">
-      <div class="modal-backdrop" data-close-modal></div>
-      <div class="modal-content">
-        <button class="modal-close" aria-label="Fechar" data-close-modal>&times;</button>
+    <!-- Modal Ficha Técnica -->
+    <div
+      id="project-modal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div>
+            <span id="modal-category" class="dymo-label">Categoria</span>
+            <h3 id="modal-title" class="modal-title">Título do Projeto</h3>
+          </div>
+          <button
+            id="modal-close"
+            class="modal-close"
+            type="button"
+            aria-label="Fechar ficha técnica"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+            >
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
         <div id="modal-body"></div>
+        <div id="modal-actions" class="modal-actions"></div>
       </div>
     </div>
 
-    <script src="./src/data.js"></script>
-    <script src="./src/main.js"></script>
-    <script src="./src/theme.js"></script>
+    <!-- Toast Dymo -->
+    <div id="copy-toast" class="copy-toast" role="status" aria-live="polite">
+      E-mail copiado!
+    </div>
+
+    <script src="./js/data.js"></script>
+    <script src="./js/app.js"></script>
   </body>
 </html>

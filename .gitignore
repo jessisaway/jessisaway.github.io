@@ -1,4 +1,11 @@
-node_modules
-dist
+# OS files
 .DS_Store
-*.local
+Thumbs.db
+Desktop.ini
+
+# Editor settings
+.vscode/
+.idea/
+
+# Logs
+*.log
